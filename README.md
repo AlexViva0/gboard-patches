@@ -56,6 +56,12 @@ Import custom ZIP themes and beautiful themes from the official Rboard repositor
 </details>
 
 <details>
+  <summary><code>ColorOS 17 UI</code></summary>
+
+  Restyles the keyboard after ColorOS 17: glass panel and keys, luminous contours, icons, key popups and motion, with its own settings page. Uses One UI's blur on Samsung. While enabled, it replaces the Frosted Glass panel. Based on [lunar-os/coloros17-gboard-patches](https://github.com/lunar-os/coloros17-gboard-patches).
+</details>
+
+<details>
   <summary><code>Long-Press Editing Shortcuts</code></summary>
 
   Add Select all, Undo, Copy, Cut, Paste, and Redo long-press shortcuts to English QWERTY and Zhuyin, with an optional globe-key drag gesture that follows the same physical key positions across supported alphabet layouts.
@@ -318,6 +324,11 @@ Generated outputs:
 - `patches/build/libs/*.mpp`
 - `patches-list.json`
 - `patches-bundle.json`
+
+## Credits
+
+- [jasonwu1994/Gboard-patches](https://github.com/jasonwu1994/Gboard-patches): the original project.
+- [lunar-os/coloros17-gboard-patches](https://github.com/lunar-os/coloros17-gboard-patches): ColorOS 17 UI.
 
 ## License
 

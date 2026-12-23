@@ -1,8 +1,8 @@
 {
-    "created_at": "2026-11-16T15:00:00",
-    "description": "### 🐛 Corrección\n\n* **Vidrio esmerilado (Samsung):** el desenfoque se aplicaba y se quitaba en el mismo instante cuando \"Extender a la barra de navegación\" estaba activado. En modo Samsung ahora se deja la barra de navegación sin modificar y el desenfoque del teclado se mantiene.\n* Se registran en el log los errores que desactivan el efecto, para diagnosticarlos.",
-    "download_url": "https://github.com/AlexViva0/gboard-patches/releases/download/v4.3.2/patches-4.3.2.mpp",
+    "created_at": "2026-12-23T13:41:00",
+    "description": "### ✨ Novedades\n\n* **ColorOS 17 UI:** parche nuevo con el aspecto del teclado de ColorOS 17: panel y teclas de vidrio, contornos luminosos, iconos, ventanas emergentes y animaciones, con su propia página de ajustes. Mientras está activado, sustituye al panel de Frosted Glass. Basado en [lunar-os/coloros17-gboard-patches](https://github.com/lunar-os/coloros17-gboard-patches) (GPLv3) y adaptado al desenfoque de Samsung One UI.\n\n### 🐛 Corrección\n\n* **Vidrio esmerilado (Samsung):** la transparencia ya no mezcla el desenfoque con el contenido nítido de atrás; ahora solo afecta al color del tema.",
+    "download_url": "https://github.com/AlexViva0/gboard-patches/releases/download/v4.4.1/patches-4.4.1.mpp",
     "signature_download_url": "",
-    "version": "4.3.2",
+    "version": "4.4.1",
     "public_key": "qqcfX3de97teZikBhYUGm0i8httc4zvS5JC7cmhgEuo="
 }

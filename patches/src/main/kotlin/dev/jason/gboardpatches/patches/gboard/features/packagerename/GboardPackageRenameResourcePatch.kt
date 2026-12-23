@@ -3,6 +3,7 @@ package dev.jason.gboardpatches.patches.gboard.features.packagerename
 import app.morphe.patcher.patch.ResourcePatchContext
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.resource.PublicXmlManager
+import dev.jason.gboardpatches.patches.gboard.features.coloros17.retargetColorOs17SettingsEntry
 import dev.jason.gboardpatches.patches.gboard.shared.ANDROID_NS
 import dev.jason.gboardpatches.patches.gboard.shared.GBOARD_PATCHES_SETTINGS_ACTIVITY_CLASS
 import dev.jason.gboardpatches.patches.gboard.shared.GBOARD_PATCHES_SETTINGS_PROVIDER_AUTHORITY_SUFFIX
@@ -40,6 +41,9 @@ private fun applyManifestPackageOverride() = with(context) {
                     manifestDocument = manifestDocument,
                     settingsDocuments = listOf(settingsDocument, legacySettingsDocument),
                 )
+                val packageName = manifestDocument.documentElement.getAttribute("package")
+                listOf(settingsDocument, legacySettingsDocument)
+                    .forEach { retargetColorOs17SettingsEntry(it, packageName) }
             }
         }
     }

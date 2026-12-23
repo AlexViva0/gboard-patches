@@ -36,6 +36,20 @@ Los slots de la **fila superior deslizable** siguen funcionando, pero solo como
 texto: los slots JavaScript se convierten en texto, la casilla está oculta y el
 runtime lanza `UnsupportedOperationException` si algo intentara ejecutar JS.
 
+## Código añadido de terceros
+
+**ColorOS 17 UI** (`extensions/coloros17/`) viene de
+[lunar-os/coloros17-gboard-patches](https://github.com/lunar-os/coloros17-gboard-patches),
+commit `890bc40`, licencia GPLv3. Se copió el código revisado en lugar de depender de sus releases,
+que no van firmadas. En la revisión no se encontró acceso a la red ni al portapapeles, carga dinámica
+de código ni permisos nuevos.
+
+Cambios respecto al original:
+
+- Desenfoque de Samsung One UI (`ColorOs17SamsungBlur`), porque One UI desactiva el de Android.
+- Mientras está activado, Frosted Glass no se aplica, para que no haya dos desenfoques a la vez.
+- La página de ajustes no se exporta a otras apps.
+
 ## Cómo integrar cambios del original
 
 ```bash

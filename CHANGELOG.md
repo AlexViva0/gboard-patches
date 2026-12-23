@@ -1,3 +1,13 @@
+## [4.4.1](https://github.com/AlexViva0/gboard-patches/compare/v4.3.2...v4.4.1) (2026-12-23)
+
+### ✨ New Features
+
+* **ColorOS 17 UI:** new patch with the ColorOS 17 keyboard look: glass panel and keys, luminous contours, icons, key popups and motion, with its own settings page. Based on [lunar-os/coloros17-gboard-patches](https://github.com/lunar-os/coloros17-gboard-patches) (GPLv3), adapted to use Samsung One UI's blur. While it is on, it replaces the Frosted Glass panel.
+
+### 🐛 Bug Fixes
+
+* **Frosted Glass:** on Samsung, the transparency setting no longer mixes the blur with the sharp content behind the keyboard; it only affects the theme color.
+
 ## [4.3.2](https://github.com/AlexViva0/gboard-patches/compare/v4.3.1...v4.3.2) (2026-11-16)
 
 ### 🐛 Bug Fixes

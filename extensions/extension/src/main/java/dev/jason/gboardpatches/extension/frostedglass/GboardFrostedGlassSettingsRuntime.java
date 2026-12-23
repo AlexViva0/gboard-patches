@@ -15,6 +15,7 @@ public final class GboardFrostedGlassSettingsRuntime {
     }
 
     public static boolean isEnabled() {
+        if (GboardColorOs17Bridge.ownsKeyboardGlass()) return false;
         try {
             return GboardFrostedGlassSettings.readEnabled(prefs());
         } catch (Throwable ignored) {

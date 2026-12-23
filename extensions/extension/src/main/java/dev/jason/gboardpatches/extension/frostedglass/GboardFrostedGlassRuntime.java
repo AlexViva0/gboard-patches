@@ -771,7 +771,15 @@ public final class GboardFrostedGlassRuntime {
                     || movedToAnotherWindow(keyboardRoot, state.localBlurWindowToken))) {
                 restoreLocalBackground(state);
             }
-            Drawable original = state.localBlurView == keyboardRoot
+            if (state.samsungBlurView != null
+                    && (state.samsungBlurView != keyboardRoot
+                    || !GboardSamsungBlur.isBlurBackground(keyboardRoot.getBackground())
+                    || movedToAnotherWindow(keyboardRoot, state.samsungWindowToken))) {
+                clearSamsungBlur(state);
+            }
+            Drawable original = state.samsungBlurView == keyboardRoot
+                    ? state.samsungOriginalBackground
+                    : state.localBlurView == keyboardRoot
                     && state.localBlurDrawable != null
                     ? state.localOriginalBackground : keyboardRoot.getBackground();
             GboardFrostedGlassShape shape = GboardFrostedGlassShape.resolve(keyboardRoot, original);
@@ -794,16 +802,20 @@ public final class GboardFrostedGlassRuntime {
             // AOSP drawable below would only make the panel transparent. Use One UI's own
             // compositor blur instead when it is present.
             if (!canUseBackgroundBlur(keyboardRoot.getContext()) && GboardSamsungBlur.isAvailable()) {
+                Drawable theme = opacityTarget(original);
+                int themeAlpha = theme == null ? -1 : theme.getAlpha();
                 if (state.samsungBlurView == keyboardRoot && state.applied
+                        && state.samsungThemeAlpha == themeAlpha
                         && state.localRadiusPx == radiusPx && shape.sameGeometry(state.localShape)) {
                     return true;
                 }
-                if (state.samsungBlurView != null && state.samsungBlurView != keyboardRoot) {
-                    GboardSamsungBlur.clear(state.samsungBlurView);
-                    state.samsungBlurView = null;
-                }
-                if (GboardSamsungBlur.apply(keyboardRoot, radiusPx, shape)) {
+                int tint = GboardSamsungBlur.tintOf(original,
+                        keyboardRoot.getWidth(), keyboardRoot.getHeight());
+                if (GboardSamsungBlur.apply(keyboardRoot, radiusPx, shape, tint)) {
                     state.samsungBlurView = keyboardRoot;
+                    state.samsungWindowToken = keyboardRoot.getWindowToken();
+                    state.samsungOriginalBackground = original;
+                    state.samsungThemeAlpha = themeAlpha;
                     state.localRadiusPx = radiusPx;
                     state.localShape = shape;
                     state.applied = true;
@@ -1120,7 +1132,11 @@ public final class GboardFrostedGlassRuntime {
     }
 
     private static void applySurfaceOpacity(View view, int customOpacity, State state) {
-        Drawable background = view == state.localBlurView && state.localBlurDrawable != null
+        // The Samsung drawable stays fully opaque; the opacity belongs to its theme tint.
+        Drawable background = view == state.samsungBlurView
+                && GboardSamsungBlur.isBlurBackground(view.getBackground())
+                ? state.samsungOriginalBackground
+                : view == state.localBlurView && state.localBlurDrawable != null
                 && view.getBackground() == state.localCombinedBackground
                 ? state.localOriginalBackground : view.getBackground();
         background = opacityTarget(background);
@@ -1303,16 +1319,27 @@ public final class GboardFrostedGlassRuntime {
                 || tag.startsWith(".candidates-area");
     }
 
+    private static void clearSamsungBlur(State state) {
+        View view = state.samsungBlurView;
+        Drawable original = state.samsungOriginalBackground;
+        state.samsungBlurView = null;
+        state.samsungWindowToken = null;
+        state.samsungOriginalBackground = null;
+        if (view == null) return;
+        cleanupStep(() -> {
+            // Keep a background that a theme change installed over the blur meanwhile.
+            boolean owned = GboardSamsungBlur.isBlurBackground(view.getBackground());
+            GboardSamsungBlur.clear(view);
+            if (owned) view.setBackground(original);
+        });
+    }
+
     private static void restoreLocalBackground(State state) {
         restoreKeyOpacity(state);
         state.navigation.clear();
         state.navigationJoined = false;
         restoreAlphas(state.originalSurfaceAlphas);
-        if (state.samsungBlurView != null) {
-            View samsungView = state.samsungBlurView;
-            state.samsungBlurView = null;
-            GboardSamsungBlur.clear(samsungView);
-        }
+        clearSamsungBlur(state);
         if (state.localBlurView != null && state.localBlurDrawable != null) {
             cleanupStep(() -> {
                 if (state.localBlurView.getBackground() == state.localCombinedBackground)
@@ -1728,6 +1755,9 @@ public final class GboardFrostedGlassRuntime {
         ViewTreeObserver.OnPreDrawListener preDrawObserver;
         View localBlurView;
         View samsungBlurView;
+        Object samsungWindowToken;
+        Drawable samsungOriginalBackground;
+        int samsungThemeAlpha;
         Object localRenderNode;
         Object localBlurDrawable;
         Object localBlurWindowToken;

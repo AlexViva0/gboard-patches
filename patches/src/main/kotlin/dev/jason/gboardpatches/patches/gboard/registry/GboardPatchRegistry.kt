@@ -24,6 +24,8 @@ import dev.jason.gboardpatches.patches.gboard.features.calculator.gboardCalculat
 import dev.jason.gboardpatches.patches.gboard.features.calculator.gboardCalculatorLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.about.gboardAboutPageResourcePatch
 import dev.jason.gboardpatches.patches.gboard.features.addsymbols.gboardCustomSymbolsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.coloros17.gboardColorOs17BytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.coloros17.gboardColorOs17SettingsPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardAdapterTrimPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardColumnCountPatch
@@ -434,6 +436,23 @@ val gboardFrostedGlassPatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardFrostedGlassFeatureMarkerPatch,
         gboardFrostedGlassLifecyclePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardColorOs17UiPatch = gboardPublicResourcePatch(
+    featureId = "coloros17_ui",
+    name = "ColorOS 17 UI",
+    description = "將鍵盤改為 ColorOS 17 玻璃風格，啟用時會取代 Frosted Glass。\n" +
+        "Restyle the keyboard with ColorOS 17 glass keys, edge glow, icons and press animations. " +
+        "Replaces Frosted Glass while enabled. Based on lunar-os/coloros17-gboard-patches.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardColorOs17BytecodePatch,
+        gboardColorOs17SettingsPatch,
     )
 }
 
@@ -850,6 +869,7 @@ object GboardPublishedPatchCatalog {
         gboardAccessibilityLayoutPatch,
         gboardRoundedKeyboardPanelPatch,
         gboardFrostedGlassPatch,
+        gboardColorOs17UiPatch,
         gboardAccessPointCountPatch,
         gboardCloseProactiveSuggestionsPatch,
         gboardCustomThemePatch,
